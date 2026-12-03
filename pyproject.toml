@@ -51,8 +51,8 @@ dependencies = ["ruff == 0.11.*"]
 scripts.run = ["ruff check {args:.}", "ruff format --check --diff {args:.}"]
 
 [tool.hatch.envs.type]
-dependencies = ["mypy", "flask"]
-scripts.run = ["mypy {args}"]
+dependencies = ["ty == 1.0.*", "flask"]
+scripts.run = ["ty check {args}"]
 
 [tool.hatch.envs.docs]
 pre-install-commands = ["python -m pip install -r docs/requirements.txt"]
@@ -100,8 +100,9 @@ extend-ignore-names = [
 "examples/flask/wsgi.py" = ["F401", "E402"]
 "tests/*" = ["ANN", "D", "S101", "ARG001", "BLE001", "INP001"]
 
+[tool.ty.src]
+include = ["src"]
 
-[tool.mypy]
-files = ["src"]
-pretty = true
-strict = true
+[tool.ty.rules]
+all = "error"
+missing-override-decorator = "ignore"
