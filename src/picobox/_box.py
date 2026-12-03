@@ -196,7 +196,7 @@ class Box:
             # If pass_ decorator is called second time (or more), we can squash
             # the calls into one and reduce runtime costs of injection.
             if hasattr(fn, "__dependencies__"):
-                fn.__dependencies__.append((key, as_))
+                fn.__dependencies__.append((key, as_))  # ty: ignore[missing-attribute]
                 return fn
 
             @functools.wraps(fn)
@@ -204,7 +204,7 @@ class Box:
                 signature = inspect.signature(fn)
                 arguments = signature.bind_partial(*args, **kwargs)
 
-                for key, as_ in wrapper.__dependencies__:  # type: ignore[attr-defined]
+                for key, as_ in wrapper.__dict__.get("__dependencies__", []):
                     if as_ is None:
                         as_ = key
 
@@ -213,7 +213,7 @@ class Box:
                     # caller code. A rationale behind is to be compatible with
                     # calls written prior picobox integration.
                     if as_ not in arguments.arguments:
-                        kwargs[as_] = self.get(key)
+                        kwargs[typing.cast("str", as_)] = self.get(key)
                 return fn(*args, **kwargs)
 
             if inspect.iscoroutinefunction(fn):
@@ -223,9 +223,9 @@ class Box:
                     coroutine = fn_with_dependencies(*args, **kwargs)
                     return await typing.cast("typing.Awaitable[T]", coroutine)
             else:
-                wrapper = fn_with_dependencies  # type: ignore[assignment]
+                wrapper = fn_with_dependencies
 
-            wrapper.__dependencies__ = [(key, as_)]  # type: ignore[attr-defined]
+            wrapper.__dict__["__dependencies__"] = [(key, as_)]
             return wrapper
 
         return decorator
