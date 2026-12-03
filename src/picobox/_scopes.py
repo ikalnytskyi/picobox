@@ -84,8 +84,9 @@ class contextvars(Scope):
     .. versionadded:: 2.1
     """
 
-    _store_obj: weakref.WeakKeyDictionary[Scope, dict[Hashable, _contextvars.ContextVar[Any]]]
-    _store_obj = weakref.WeakKeyDictionary()
+    _store_obj: typing.ClassVar[
+        weakref.WeakKeyDictionary[Scope, dict[Hashable, _contextvars.ContextVar[Any]]]
+    ] = weakref.WeakKeyDictionary()
 
     @property
     def _store(self) -> dict[Hashable, _contextvars.ContextVar[Any]]:
