@@ -3,7 +3,6 @@
 import collections
 import inspect
 import itertools
-import sys
 import traceback
 
 import pytest
@@ -437,9 +436,9 @@ def test_box_pass_unexpected_argument(boxclass):
     with pytest.raises(TypeError) as excinfo:
         fn(1, 2)
 
-    expected = "fn() got an unexpected keyword argument 'd'"
-    if sys.version_info >= (3, 10):
-        expected = f"test_box_pass_unexpected_argument.<locals>.{expected}"
+    expected = (
+        "test_box_pass_unexpected_argument.<locals>.fn() got an unexpected keyword argument 'd'"
+    )
 
     assert str(excinfo.value) == expected
 

@@ -12,11 +12,11 @@ from . import _scopes
 
 if typing.TYPE_CHECKING:
     from collections.abc import Awaitable, Callable, Hashable
-    from typing import Any, ParamSpec, TypeVar, Union
+    from typing import Any, ParamSpec, TypeVar
 
     P = ParamSpec("P")
     T = TypeVar("T")
-    R = Union[T, Awaitable[T]]
+    R = T | Awaitable[T]
 
 # Missing is a special sentinel object that's used to indicate a value is
 # missing when "None" is a valid input. It's important to use a good name

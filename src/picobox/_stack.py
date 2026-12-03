@@ -12,13 +12,13 @@ from ._box import Box, ChainBox, _unset
 if typing.TYPE_CHECKING:
     from collections.abc import Awaitable, Callable, Generator, Hashable
     from contextlib import AbstractContextManager
-    from typing import Any, ParamSpec, TypeVar, Union
+    from typing import Any, ParamSpec, TypeVar
 
     from ._scopes import Scope
 
     P = ParamSpec("P")
     T = TypeVar("T")
-    R = Union[T | Awaitable[T]]
+    R = T | Awaitable[T]
 
 _ERROR_MESSAGE_EMPTY_STACK = "No boxes found on the stack, please `.push()` a box first."
 
